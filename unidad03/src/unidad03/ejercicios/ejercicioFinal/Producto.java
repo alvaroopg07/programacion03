@@ -67,4 +67,24 @@ public class Producto {
 		this.stock = stock;
 	}
 
+	public void aplicarDescuento(Double porcentaje) {
+		if (porcentaje == null || porcentaje< 0.1 || porcentaje > 0.9) {
+			throw new IllegalArgumentException("El porcentaje debe situarse entre 0.1 y 0.9.");
+
+		}
+		this.precio = this.precio*(1-porcentaje);
+	}
+	public void vender(Integer cantidad) {
+		if (cantidad == null || cantidad<= 0 || this.stock == null || cantidad > this.stock) {
+			throw new IllegalArgumentException("La cantidad no puede ser nula o negativa, el stock no esta contabilizado o no hay suficiente stock.");
+
+		}
+		this.stock -= cantidad;
+		
+	}
+
+	@Override
+	public String toString() {
+		return "Producto [id=" + id + ", nombre=" + nombre + ", precio=" + precio +  ", stock=" + stock + "]";
+	}
 }
