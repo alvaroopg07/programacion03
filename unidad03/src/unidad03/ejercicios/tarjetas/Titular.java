@@ -53,5 +53,24 @@ public class Titular {
 	public void setBloqueado(Boolean bloqueado) {
 		this.bloqueado = bloqueado;
 	}
-
+	
+	public void sumarPuntos (Integer puntos) {
+		if (puntos != null && puntos > 0 && this.bloqueado != null && !this.bloqueado) {
+			this.puntosFidelidad += puntos;
+		}
+	}
+	
+	public void canjearPuntos(Integer puntos) {
+		if (puntos == null || puntos <= 0) {
+			throw new IllegalArgumentException("Los puntos a canjear deben ser mayores que 0");
+		}
+		if (this.puntosFidelidad < puntos) {
+			throw new IllegalArgumentException("No tienes puntos suficientes");
+		}
+		if (this.bloqueado != null && !this.bloqueado) {
+			this.puntosFidelidad -= puntos;
+		}
+	}
+	
+	
 }
