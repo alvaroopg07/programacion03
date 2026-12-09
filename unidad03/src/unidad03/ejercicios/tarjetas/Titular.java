@@ -24,6 +24,9 @@ public class Titular {
 	}
 
 	public void setDni(String dni) {
+		if (!validarDni(dni)) {
+			throw new IllegalArgumentException("El dni introducido no es valido");
+		}
 		this.dni = dni;
 	}
 
@@ -70,6 +73,52 @@ public class Titular {
 		if (this.bloqueado != null && !this.bloqueado) {
 			this.puntosFidelidad -= puntos;
 		}
+	}
+	
+	private boolean validarDni (String dni) {
+		
+		if (dni.length() != 9 ) {
+			throw new IllegalArgumentException("El dni debe tener 9 caracteres");
+		}
+		
+		Boolean	valido= false;
+		Integer dniInt = Integer.valueOf(dni.substring(0,8));
+		String letra = dni.substring(8,9);
+
+		switch (dniInt % 23) {
+		case 0 -> valido = letra.equalsIgnoreCase("T");
+		case 1 -> valido = letra.equalsIgnoreCase("R");
+		case 2 -> valido = letra.equalsIgnoreCase("W");
+		case 3 -> valido = letra.equalsIgnoreCase("A");
+		case 4 -> valido = letra.equalsIgnoreCase("G");
+		case 5 -> valido = letra.equalsIgnoreCase("M");
+		case 6 -> valido = letra.equalsIgnoreCase("Y");
+		case 7 -> valido = letra.equalsIgnoreCase("F");
+		case 8 -> valido = letra.equalsIgnoreCase("P");
+		case 9 -> valido = letra.equalsIgnoreCase("D");
+		case 10 -> valido = letra.equalsIgnoreCase("X");
+		case 11 -> valido = letra.equalsIgnoreCase("B");
+		case 12 -> valido = letra.equalsIgnoreCase("N");
+		case 13 -> valido = letra.equalsIgnoreCase("J");
+		case 14 -> valido = letra.equalsIgnoreCase("Z");
+		case 15 -> valido = letra.equalsIgnoreCase("S");
+		case 16 -> valido = letra.equalsIgnoreCase("U");
+		case 17 -> valido = letra.equalsIgnoreCase("V");
+		case 18 -> valido = letra.equalsIgnoreCase("H");
+		case 19 -> valido = letra.equalsIgnoreCase("L");
+		case 20 -> valido = letra.equalsIgnoreCase("C");
+		case 21 -> valido = letra.equalsIgnoreCase("K");
+		case 22 -> valido = letra.equalsIgnoreCase("E");
+		default -> System.out.println("Error. Esto no puede pasar en la vida. ");
+	}
+	return valido;
+	
+	}
+
+	@Override
+	public String toString() {
+		return "Titular [dni=" + dni + ", nombreCompleto=" + nombreCompleto + ", puntosFidelidad=" + puntosFidelidad
+				+ ", bloqueado=" + bloqueado + "]";
 	}
 	
 	
