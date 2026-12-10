@@ -79,7 +79,7 @@ public class RevisionITV {
 
 	public Double calcularCosteInspeccion() {
 		if (this.vehiculo == null) {
-			throw new IllegalStateException("No se puede calcular el coste sin un vehículo asociado");
+			throw new IllegalArgumentException("No se puede calcular el coste sin un vehículo asociado");
 		}
 
 		double coste = TARIFA_BASE;
@@ -103,7 +103,7 @@ public class RevisionITV {
 
 	public LocalDate calcularProximaITV() {
 		if (this.fechaInspeccion == null || this.favorable == null) {
-			throw new IllegalStateException("Faltan datos de la inspección para calcular la próxima ITV");
+			throw new IllegalArgumentException("Faltan datos de la inspección para calcular la próxima ITV");
 		}
 
 		if (!this.favorable) {
@@ -111,7 +111,7 @@ public class RevisionITV {
 		}
 
 		if (this.vehiculo == null || this.vehiculo.getFechaMatriculacion() == null) {
-			throw new IllegalStateException("No se puede calcular la próxima ITV sin la fecha de matriculación del vehículo");
+			throw new IllegalArgumentException("No se puede calcular la próxima ITV sin la fecha de matriculación del vehículo");
 		}
 
 		LocalDate fechaMatriculacion = this.vehiculo.getFechaMatriculacion();
