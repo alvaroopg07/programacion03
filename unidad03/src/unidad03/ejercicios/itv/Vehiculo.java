@@ -81,4 +81,10 @@ public class Vehiculo {
 		return true;
 	}
 
+	@Override
+	public String toString() {
+		return "Vehiculo [matricula=" + matricula + ", combustible=" + combustible + ", fechaMatriculacion="
+				+ fechaMatriculacion + ", kilometros=" + kilometros + "]";
+	}
+
 }

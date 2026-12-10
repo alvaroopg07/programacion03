@@ -122,4 +122,10 @@ public class RevisionITV {
 		return this.fechaInspeccion.plusYears(2);
 	}
 
+	@Override
+	public String toString() {
+		return "RevisionITV [codigoInforme=" + codigoInforme + ", vehiculo=" + vehiculo + ", fechaInspeccion="
+				+ fechaInspeccion + ", favorable=" + favorable + "]";
+	}
+
 }
