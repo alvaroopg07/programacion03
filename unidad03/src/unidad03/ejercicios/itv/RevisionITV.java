@@ -35,8 +35,8 @@ public class RevisionITV {
 			throw new IllegalArgumentException("El codigo debe tener 9 caracteres");
 		}
 		if (!codigoInforme.trim().toUpperCase().startsWith("ITV-")
-				|| !codigoInforme.trim().toUpperCase().endsWith("-OK")
-				|| !codigoInforme.trim().toUpperCase().endsWith("-KO")) {
+				|| (!codigoInforme.trim().toUpperCase().endsWith("-OK")
+				&& !codigoInforme.trim().toUpperCase().endsWith("-KO")) ){
 			throw new IllegalArgumentException("El codigo debe empezar por ITV- y terminar por -OK o -KO");
 		}
 		this.codigoInforme = codigoInforme;
@@ -102,24 +102,21 @@ public class RevisionITV {
 	}
 
 	public LocalDate calcularProximaITV() {
-		if (this.fechaInspeccion == null || this.favorable == null) {
-			throw new IllegalArgumentException("Faltan datos de la inspección para calcular la próxima ITV");
+		LocalDate proximaItv = null;
+		
+		if(!this.favorable) {
+			proximaItv = this.fechaInspeccion.plusMonths(2);
 		}
-
-		if (!this.favorable) {
-			return this.fechaInspeccion.plusMonths(2);
+		else {
+			if(this.getVehiculo().getFechaMatriculacion().plusYears(10).isBefore(this.fechaInspeccion)) {
+				proximaItv = this.fechaInspeccion.plusYears(1);
+			}
+			else if(this.getVehiculo().getFechaMatriculacion().plusYears(10).isAfter(this.fechaInspeccion)) {
+				proximaItv = this.fechaInspeccion.plusYears(2);
+			}
 		}
-
-		if (this.vehiculo == null || this.vehiculo.getFechaMatriculacion() == null) {
-			throw new IllegalArgumentException("No se puede calcular la próxima ITV sin la fecha de matriculación del vehículo");
-		}
-
-		LocalDate fechaMatriculacion = this.vehiculo.getFechaMatriculacion();
-		if (fechaMatriculacion.plusYears(10).isBefore(this.fechaInspeccion)) {
-			return this.fechaInspeccion.plusYears(1);
-		}
-
-		return this.fechaInspeccion.plusYears(2);
+		
+		return proximaItv;
 	}
 
 	@Override
