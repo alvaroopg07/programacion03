@@ -32,10 +32,10 @@ public class ReservaPista {
 	}
 
 	public void setCodigoReserva(String codigoReserva) {
-		if (codigoReserva== null) {
+		if (codigoReserva == null) {
 			throw new IllegalArgumentException("El codigo de reserva no puede ser null");
 		}
-		String cod= codigoReserva.trim().toUpperCase();
+		String cod = codigoReserva.trim().toUpperCase();
 
 		if (cod.length() != 8) {
 			throw new IllegalArgumentException("Debe contener 8 caracteres");
@@ -56,8 +56,8 @@ public class ReservaPista {
 		if (socio == null) {
 			throw new IllegalArgumentException("El socio no puede ser null");
 		}
-		if (socio.) {
-			
+		if (socio.getFechaNacimiento().isAfter(LocalDate.now().minusYears(18))) {
+			throw new IllegalArgumentException("El socio debe tener al menos 18 años cumplidos hoy");
 		}
 
 		this.socio = socio;
@@ -69,7 +69,12 @@ public class ReservaPista {
 	}
 
 	public void setFechaReserva(LocalDate fechaReserva) {
-
+		if (fechaReserva == null) {
+			throw new IllegalArgumentException("La fecha reserva no puede ser null");
+		}
+		if (!fechaReserva.isBefore(LocalDate.now())) {
+			throw new IllegalArgumentException("La fecha no puede ser anterior a la fecha actual");
+		}
 		this.fechaReserva = fechaReserva;
 	}
 
@@ -79,6 +84,17 @@ public class ReservaPista {
 	}
 
 	public void setHoras(Integer horas) {
+		if (EstadoReserva.COMPLETADA.equals(estado)) {
+			throw new IllegalArgumentException("No se puede modificar las horas");
+		}
+		if (horas == null) {
+			throw new IllegalArgumentException("Las horas no pueden ser null");
+
+		}
+		if (horas < 1 || horas > 4) {
+			throw new IllegalArgumentException("Las horas deben de estar entre 1 y 4");
+
+		}
 
 		this.horas = horas;
 	}
@@ -91,5 +107,32 @@ public class ReservaPista {
 	public void setEstado(String estado) {
 
 		this.estado = EstadoReserva.valueOf(estado);
+	}
+
+	public void completarReserva() {
+		if (EstadoReserva.COMPLETADA.equals(estado)) {
+			throw new IllegalArgumentException("La reserva ya se encontraba completada.");
+
+		}
+		estado = EstadoReserva.COMPLETADA;
+	}
+
+	public Double calcularImporte() {
+		Double importe = horas * TARIFA_HORA;
+
+		if (socio.getSocioAbonado() == true) {
+			importe = importe * 0.75;
+		}
+		if (!socio.getNumSocio().endsWith("FED")) {
+			importe = importe + SUPLEMENTO_LUZ;
+		}
+
+		return importe;
+	}
+
+	public String toString() {
+
+		return String.format("ReservaPista [ codigo %s ,socio %s , estado %s, horas %d, importeFinal=%.2f€]",
+				codigoReserva, socio.getNumSocio(), estado, horas, calcularImporte());
 	}
 }
